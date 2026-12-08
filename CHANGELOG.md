@@ -20,6 +20,8 @@ Source-only GitHub pre-release candidate; see the [release notes](docs/releases/
 - Update locked serde_json to 1.0.157, url to 2.5.9, and bundled SQLite via
   rusqlite 0.41.1 and libsqlite3-sys 0.39.1. Preserve nullable counters and
   reject invalid negative values when reading report rows.
+- Update transitive pin-project-lite to 0.2.19; upstream yanked the former
+  0.2.17 release due to a bug fixed in 0.2.19.
 - Preserve the original v0.1.0 annotated tag, release notes and source identity.
 
 ## 0.1.0 — Initial RAGOps Harness Source Preview
