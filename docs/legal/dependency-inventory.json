@@ -1987,7 +1987,7 @@
           "version": "1.0.21"
         }
       ],
-      "lock_sha256": "f93bb7ab4df34b77659193741f9ae69ca9842364ce16b7a1614d19b509390963",
+      "lock_sha256": "bd6c3dc72a9a77d6186d753e299ef07d198d149d4880cf64e757e3faee128040",
       "manifest": "Cargo.toml"
     }
   ],

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+No changes yet.
+
+## 0.1.1 — LLMOps Toolkit Source Preview
+
+Source-only GitHub pre-release candidate; see the [release notes](docs/releases/v0.1.1.md).
+
 - Rename current product/package/CLI to LLMOps Toolkit / llmops-toolkit.
 - Prefer LLMOPS_DB_PATH/PROXY_TOKEN/SCAN_TOKEN; preserve deprecated RAGOPS_*
   aliases, reject conflicting pairs before I/O and redact credential diagnostics.
@@ -11,6 +17,9 @@
   attachments; preserve their blob hashes/Git history and all product evidence.
 - Document the actual independent Rust development and maintenance workflow;
   keep active verification scripts, MIT and dependency obligations unchanged.
+- Update locked serde_json to 1.0.157, url to 2.5.9, and bundled SQLite via
+  rusqlite 0.41.1 and libsqlite3-sys 0.39.1. Preserve nullable counters and
+  reject invalid negative values when reading report rows.
 - Preserve the original v0.1.0 annotated tag, release notes and source identity.
 
 ## 0.1.0 — Initial RAGOps Harness Source Preview
