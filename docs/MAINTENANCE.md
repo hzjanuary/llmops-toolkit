@@ -27,3 +27,15 @@ Resolved history: owner-confirmed MIT is installed; the unused nested Hello
 World crate was retired; v0.1.0 was published as a source preview. Generic process
 templates and obsolete installer/task attachments are retired in REBRAND-001
 with blob hashes in legal/RETIREMENT_RECORD.json, recoverable through Git.
+
+## Checking historical and maintained source
+
+The historical rebrand command remains strict by default. The current source
+pipeline runs it in maintenance mode: it verifies the original SQLite source
+bytes and exact third-party registry lock graph from the fixed, ancestral
+rebrand merge, while retaining the original release tag, provenance, immutable
+migrations and historical records. Current source still must pass locked
+offline formatting, Clippy, tests, build and loopback runtime verification, the
+exact dependency-license inventory, archive proofs, full-history/tree
+secret scanning, and the separate current Cargo.lock vulnerability/unsoundness
+gate. No dependency or advisory is exempted.

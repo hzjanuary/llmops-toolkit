@@ -9,6 +9,22 @@ use crate::pricing::Usage;
 
 type DbResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
+// SQLite INTEGER is signed; preserve the unsigned report contract and reject
+// invalid negative values instead of wrapping them during conversion.
+fn unsigned_integer(index: usize, value: i64) -> rusqlite::Result<u64> {
+    u64::try_from(value).map_err(|_| rusqlite::Error::IntegralValueOutOfRange(index, value))
+}
+
+fn read_unsigned(row: &rusqlite::Row<'_>, index: usize) -> rusqlite::Result<u64> {
+    unsigned_integer(index, row.get(index)?)
+}
+
+fn read_optional_unsigned(row: &rusqlite::Row<'_>, index: usize) -> rusqlite::Result<Option<u64>> {
+    row.get::<_, Option<i64>>(index)?
+        .map(|value| unsigned_integer(index, value))
+        .transpose()
+}
+
 #[derive(Clone)]
 pub struct Database {
     connection: Arc<Mutex<Connection>>,
@@ -134,7 +150,7 @@ impl Database {
     pub async fn summary(&self) -> DbResult<Summary> {
         self.with_connection(|c| {
             let has_new: bool = c.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE name='request_receipts' AND type='table')",[],|r|r.get(0))?;
-            let legacy_count: u64 = c.query_row("SELECT COUNT(*) FROM llm_request_logs",[],|r|r.get(0))?;
+            let legacy_count: u64 = c.query_row("SELECT COUNT(*) FROM llm_request_logs",[],|r|read_unsigned(r,0))?;
             let mut s = Summary{attempts:legacy_count,estimated_subtotal_usd:0.0,unknown_cost_count:legacy_count,
                 failed_or_pending_count:0,legacy_count,avg_latency_ms:None,latest:Vec::new()};
             // Legacy prices have no reviewed provenance. Keep rows intact and
@@ -143,14 +159,14 @@ impl Database {
                 let (n,cost,unknown,failed):(u64,f64,u64,u64)=c.query_row(
                     "SELECT COUNT(*),COALESCE(SUM(estimated_usd),0.0),
                     COALESCE(SUM(estimated_usd IS NULL),0),COALESCE(SUM(outcome != 'success'),0) FROM request_receipts",[],
-                    |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?)))?;
+                    |r|Ok((read_unsigned(r,0)?,r.get(1)?,read_unsigned(r,2)?,read_unsigned(r,3)?)))?;
                 s.attempts+=n;s.estimated_subtotal_usd=cost;s.unknown_cost_count+=unknown;s.failed_or_pending_count=failed;
                 let version:u32=c.pragma_query_value(None,"user_version",|r|r.get(0))?;
                 let id_column=if version>=2 {"upstream_id"} else {"NULL"};
                 let mut q=c.prepare(&format!("SELECT request_id,requested_model,outcome,total_tokens,estimated_usd,upstream_status,created_at,CASE WHEN outcome='pending' THEN NULL ELSE latency_ms END,{id_column} FROM request_receipts ORDER BY created_at DESC,request_id DESC LIMIT 5"))?;
                 s.latest=q.query_map([],|r|Ok(serde_json::json!({
                     "request_id":r.get::<_,String>(0)?,"model":r.get::<_,String>(1)?,"outcome":r.get::<_,String>(2)?,
-                    "tokens":r.get::<_,Option<u64>>(3)?,"estimated_usd":r.get::<_,Option<f64>>(4)?,"upstream_status":r.get::<_,Option<u16>>(5)?,"created_at":r.get::<_,String>(6)?,"latency_ms":r.get::<_,Option<u64>>(7)?,"upstream_id":r.get::<_,Option<String>>(8)?
+                    "tokens":read_optional_unsigned(r,3)?,"estimated_usd":r.get::<_,Option<f64>>(4)?,"upstream_status":r.get::<_,Option<u16>>(5)?,"created_at":r.get::<_,String>(6)?,"latency_ms":read_optional_unsigned(r,7)?,"upstream_id":r.get::<_,Option<String>>(8)?
                 })))?.collect::<Result<_,_>>()?;
             }
             let latency_query=if has_new {
@@ -170,7 +186,11 @@ impl Database {
         drop(file);
         let destination = destination.to_owned();
         self.with_connection(move |c| {
-            c.backup(rusqlite::DatabaseName::Main, &destination, None)?;
+            c.backup(
+                rusqlite::MAIN_DB,
+                &destination,
+                None::<fn(rusqlite::backup::Progress)>,
+            )?;
             Ok(())
         })
         .await
@@ -180,6 +200,25 @@ impl Database {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn unsigned_reporting_preserves_null_and_rejects_negative() {
+        let c = Connection::open_in_memory().unwrap();
+        assert_eq!(
+            c.query_row("SELECT NULL", [], |row| read_optional_unsigned(row, 0))
+                .unwrap(),
+            None
+        );
+        assert_eq!(
+            c.query_row("SELECT ?1", [i64::MAX], |row| read_unsigned(row, 0))
+                .unwrap(),
+            i64::MAX as u64
+        );
+        assert!(matches!(
+            c.query_row("SELECT -1", [], |row| read_optional_unsigned(row, 0)),
+            Err(rusqlite::Error::IntegralValueOutOfRange(0, -1))
+        ));
+    }
     #[tokio::test]
     async fn migration_preserves_legacy_restart_and_backup() {
         let temp = tempfile::tempdir().unwrap();
