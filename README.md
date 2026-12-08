@@ -160,10 +160,9 @@ distinguish project rights, historical workflow material and third-party
 obligations without inferring copyright from Git usernames or URLs.
 
 The historical `v0.1.0 — Initial RAGOps Harness Source Preview` release and its
-annotated tag retain their original source identity; this rebranding does not
-modify that release or publish another one. See [release history](docs/releases/README.md).
+annotated tag retain their original source identity. The [release history](docs/releases/README.md)
+records the newer LLMOps Toolkit source preview and its publication checks.
 The canonical repository is [hzjanuary/llmops-toolkit](https://github.com/hzjanuary/llmops-toolkit),
 repository ID 1245373914. No external development-workflow installer or runtime
-is needed. REBRAND-001 stops at a Draft PR with exact-source CI for owner review.
-No merge/tag/release, binary/package/image publication, deployment or repository
-settings change is included.
+is needed. Source previews do not publish binaries, packages or images, and do
+not deploy the toolkit.
