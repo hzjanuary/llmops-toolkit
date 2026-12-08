@@ -66,6 +66,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
   verified-source:
+    name: source
     if: always()
     needs: [offline-source, security]
     runs-on: ubuntu-24.04
