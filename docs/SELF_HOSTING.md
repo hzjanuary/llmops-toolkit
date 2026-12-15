@@ -90,8 +90,7 @@ offline examples need neither credentials nor inference.
 
 ## Source preview identity
 
-For v0.1.0, verify the annotated tag's peeled commit against the published review
-record and download only GitHub-generated source ZIP/tar.gz. The project license
+Start from the published [v0.1.1 source-only prerelease](https://github.com/hzjanuary/llmops-toolkit/releases/tag/v0.1.1) for the current `llmops-toolkit` CLI. Its annotated tag peels to `d02b56e09851ac63919a76602975b0a3203c8361`. The [release history](releases/README.md) identifies the earlier v0.1.0 source preview under the former RAGOps Harness name. Check the selected tag against its release notes and download only GitHub-generated source ZIP/tar.gz. The project license
 is MIT, Copyright (c) 2026 Hoang Nguyen; retain LICENSE and NOTICE. A full Git clone
 is needed for history/provenance audits; source archives contain the selected
 snapshot, not the full Git history. scripts/verify_public_archives.py compares

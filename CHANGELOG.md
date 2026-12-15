@@ -6,7 +6,7 @@ No changes yet.
 
 ## 0.1.1 — LLMOps Toolkit Source Preview
 
-Source-only GitHub pre-release candidate; see the [release notes](docs/releases/v0.1.1.md).
+Published December 8, 2026 as a [source-only GitHub prerelease](https://github.com/hzjanuary/llmops-toolkit/releases/tag/v0.1.1), with GitHub-generated source ZIP and tar.gz only. See [project release notes](docs/releases/v0.1.1.md).
 
 - Rename current product/package/CLI to LLMOps Toolkit / llmops-toolkit.
 - Prefer LLMOPS_DB_PATH/PROXY_TOKEN/SCAN_TOKEN; preserve deprecated RAGOPS_*
