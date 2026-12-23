@@ -12,18 +12,18 @@ money or disclose supplied text to a provider.
 
 ## See the CLI in action
 
-![Terminal capture of the FinOps dashboard showing one synthetic receipt](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/5aca1d810e5652228ac7bd5f9f17c0727baf44ed/llmops-toolkit/overview.png)
+![XFCE Terminal running the FinOps dashboard with one synthetic receipt](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/e4cd0da6e29ec554a0a50afc187d063313eb1b9c/llmops-toolkit/overview.png)
 
 <details>
-<summary>Watch the 11-second CLI walkthrough</summary>
+<summary>Watch the 12.5-second terminal recording</summary>
 
-![Animated terminal capture: check loopback health, inspect a synthetic receipt, and run offline evaluation](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/5aca1d810e5652228ac7bd5f9f17c0727baf44ed/llmops-toolkit/usage.gif)
+![Actual terminal recording: inspect a synthetic FinOps receipt, evaluate a sample offline, and open the live monitor](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/e4cd0da6e29ec554a0a50afc187d063313eb1b9c/llmops-toolkit/usage.gif)
 
 </details>
 
-These captures show the actual CLI. The dashboard uses a synthetic loopback
-fixture, and the offline evaluator uses the bundled sample. The displayed
-JSON is projected with `jq` for readability. No live provider calls were made.
+Captured in a real terminal window. The dashboard shows one synthetic
+receipt, followed by offline evaluation of the bundled sample and the live
+local monitor. Provider forwarding was disabled.
 
 ## Offline quick start
 
