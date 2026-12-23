@@ -10,6 +10,21 @@ perform no inference. Streaming is rejected; streamed usage accounting is not
 implemented. Live functionality requires deliberate authorization and may cost
 money or disclose supplied text to a provider.
 
+## See the CLI in action
+
+![Terminal capture of the FinOps dashboard showing one synthetic receipt](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/5aca1d810e5652228ac7bd5f9f17c0727baf44ed/llmops-toolkit/overview.png)
+
+<details>
+<summary>Watch the 11-second CLI walkthrough</summary>
+
+![Animated terminal capture: check loopback health, inspect a synthetic receipt, and run offline evaluation](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/5aca1d810e5652228ac7bd5f9f17c0727baf44ed/llmops-toolkit/usage.gif)
+
+</details>
+
+These captures show the actual CLI. The dashboard uses a synthetic loopback
+fixture, and the offline evaluator uses the bundled sample. The displayed
+JSON is projected with `jq` for readability. No live provider calls were made.
+
 ## Offline quick start
 
 Tested on Linux x86_64 with Rust **1.99.0** (pinned), a C compiler for bundled
