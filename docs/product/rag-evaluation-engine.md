@@ -6,11 +6,13 @@ empty arrays/fields, NUL content, more than 100 rows, fields above 16384 bytes a
 files above 1 MiB. Input must be a regular file, not a symlink/device/FIFO.
 Local filesystem races are outside the trust boundary.
 
-Default `eval --dataset PATH` uses lexical_subset_heuristic_v1: normalized
-alphanumeric answer words must be a subset of context words to score 1, otherwise
-0. No lexical words causes abstention. It does not understand entailment,
+Default `eval --dataset PATH` uses lexical_subset_heuristic_v1: lowercased
+alphanumeric answer tokens must be a subset of context tokens to score 1, otherwise
+0. Tokenization does not perform Unicode normalization or strip diacritics. No lexical words causes abstention. It does not understand entailment,
 negation or paraphrase and must never be called ground-truth faithfulness.
 Question is required and validated but is not part of context/answer scoring.
+See the [offline Vietnamese noise study](../research/vietnamese-lexical-eval.md)
+for paired diagnostic examples.
 
 Output JSON includes schema/method/limitations, original dataset SHA-256, ordered
 row indices and nullable scores, evaluated/abstention counts and mean over scored
