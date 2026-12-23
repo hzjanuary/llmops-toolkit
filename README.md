@@ -12,18 +12,10 @@ money or disclose supplied text to a provider.
 
 ## See the CLI in action
 
-![XFCE Terminal running the FinOps dashboard with one synthetic receipt](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/e4cd0da6e29ec554a0a50afc187d063313eb1b9c/llmops-toolkit/overview.png)
-
-<details>
-<summary>Watch the 14.7-second terminal recording (24 fps playback)</summary>
-
 ![Actual terminal recording: inspect a synthetic FinOps receipt, evaluate a sample offline, and open the live monitor](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/9cd1111cdfc53f72e4d13dab6840ffed2bc701f1/llmops-toolkit/usage.gif)
 
-</details>
-
-Captured in a real terminal window. The dashboard shows one synthetic
-receipt, followed by offline evaluation of the bundled sample and the live
-local monitor. Provider forwarding was disabled. The GIF repeats frames where\nthe capture dropped them; the terminal session was keyboard-only.
+Real terminal recording: a synthetic FinOps receipt, offline evaluation of the bundled sample,
+and the local monitor. Provider forwarding was disabled.
 
 ## Offline quick start
 
