@@ -14,6 +14,7 @@ Canonical-equivalent accents now match before tokenization; accents are not remo
 The new method label distinguishes results from v1; the original dataset hash
 is still computed from unmodified input bytes.
 Question is required and validated but is not part of context/answer scoring.
+See the [frozen Vietnamese v1/v2 comparison](../research/vietnamese-nfc-comparison.md).
 
 Output JSON includes schema/method/limitations, original dataset SHA-256, ordered
 row indices and nullable scores, evaluated/abstention counts and mean over scored
