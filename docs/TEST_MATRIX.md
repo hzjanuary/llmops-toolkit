@@ -7,6 +7,7 @@ command, exit, SHA and evidence. Historical snapshots below remain unchanged.
 | --- | --- | --- |
 | REBRAND-001 | Package/CLI/TUI identity; current/deprecated environment aliases; fail-closed conflicts; unchanged default DB; independent source tooling and audited scaffolding retirement | [Rebrand acceptance](validation/REBRAND-001-acceptance.md), offline Rust environment regressions, process smoke, identity/history/link/license/archive/security gates |
 | SPEC-001 / OSS-001 | Authenticated loopback-first bounded proxy; truthful FinOps; offline heuristics; guarded live paths; supervised TTY | [Preserved exact 38-row matrix](validation/SPEC-001-acceptance.md): historical 37 PASS / 1 NOT_RUN on its recorded source, never reassigned to rebrand SHA |
+| VI-LEXICAL-EVAL | Offline lexical judge characterization under controlled Vietnamese text corruption, including expected abstention | [Reproduction protocol](research/vietnamese-lexical-eval.md) and [row-level results](validation/VI-LEXICAL-EVAL-results.json); no live/inference test |
 
 ## Historical baseline snapshots (not current verification)
 
