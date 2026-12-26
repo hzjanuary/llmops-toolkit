@@ -5,6 +5,7 @@ command, exit, SHA and evidence. Historical snapshots below remain unchanged.
 
 | Initiative | Current contract | Proof |
 | --- | --- | --- |
+| Frozen Vietnamese lexical benchmark | Replay original fixture with explicit evaluator method, preserve v1 archive, and record v2 comparison without semantic or OCR claims | [Versioned comparison](research/vietnamese-nfc-comparison.md), CI CLI golden-result and wrong-method rejection |
 | Unicode lexical evaluation | Canonically equivalent NFC/NFD text matches before tokenization; accents remain distinct; raw dataset SHA-256 and abstention behavior retained | Rust offline evaluator regression and real CLI synthetic Unicode fixture in runtime smoke |
 | REBRAND-001 | Package/CLI/TUI identity; current/deprecated environment aliases; fail-closed conflicts; unchanged default DB; independent source tooling and audited scaffolding retirement | [Rebrand acceptance](validation/REBRAND-001-acceptance.md), offline Rust environment regressions, process smoke, identity/history/link/license/archive/security gates |
 | SPEC-001 / OSS-001 | Authenticated loopback-first bounded proxy; truthful FinOps; offline heuristics; guarded live paths; supervised TTY | [Preserved exact 38-row matrix](validation/SPEC-001-acceptance.md): historical 37 PASS / 1 NOT_RUN on its recorded source, never reassigned to rebrand SHA |

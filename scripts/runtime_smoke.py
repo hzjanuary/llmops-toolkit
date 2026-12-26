@@ -277,6 +277,19 @@ with tempfile.TemporaryDirectory(prefix="llmops-offline-smoke-") as tmp:
     ], ensure_ascii=False), encoding="utf-8")
     result = json.loads(run(binary, "eval", "--dataset", str(unicode_fixture)).stdout)
     assert [row["score"] for row in result["rows"]] == [1, 1, 0]
+    # Replay the unchanged Vietnamese benchmark and fail closed on a stale method.
+    benchmark = "scripts/benchmark_vietnamese_eval.py"
+    output = Path(tmp) / "benchmark-nfc-v2.json"
+    run("python3", benchmark, "--binary", binary,
+        "--method", "lexical_subset_heuristic_nfc_v2", "--output", str(output))
+    assert output.read_bytes() == Path(
+        "docs/validation/VI-LEXICAL-EVAL-nfc-v2-results.json").read_bytes()
+    stale = Path(tmp) / "benchmark-v1-with-v2.json"
+    mismatch = subprocess.run(["python3", benchmark, "--binary", binary,
+                               "--method", "lexical_subset_heuristic_v1",
+                               "--output", str(stale)], env=env, capture_output=True,
+                              timeout=20)
+    assert mismatch.returncode != 0 and not stale.exists()
     scan = json.loads(run(binary, "scan").stdout)
     assert scan["mode"] == "offline_fixtures"
     assert [c["outcome"] for c in scan["cases"]] == [
