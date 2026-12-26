@@ -6,10 +6,13 @@ empty arrays/fields, NUL content, more than 100 rows, fields above 16384 bytes a
 files above 1 MiB. Input must be a regular file, not a symlink/device/FIFO.
 Local filesystem races are outside the trust boundary.
 
-Default `eval --dataset PATH` uses lexical_subset_heuristic_v1: normalized
+Default `eval --dataset PATH` uses lexical_subset_heuristic_nfc_v2: NFC-normalized, lowercased
 alphanumeric answer words must be a subset of context words to score 1, otherwise
 0. No lexical words causes abstention. It does not understand entailment,
 negation or paraphrase and must never be called ground-truth faithfulness.
+Canonical-equivalent accents now match before tokenization; accents are not removed.
+The new method label distinguishes results from v1; the original dataset hash
+is still computed from unmodified input bytes.
 Question is required and validated but is not part of context/answer scoring.
 
 Output JSON includes schema/method/limitations, original dataset SHA-256, ordered

@@ -265,7 +265,18 @@ with tempfile.TemporaryDirectory(prefix="llmops-offline-smoke-") as tmp:
     first = run(binary, "eval", "--dataset", "examples/dataset.json").stdout
     assert run("python3", "mock_script.py").stdout == first
     assert first == run(binary, "eval", "--dataset", "examples/dataset.json").stdout
-    assert json.loads(first)["method"] == "lexical_subset_heuristic_v1"
+    assert json.loads(first)["method"] == "lexical_subset_heuristic_nfc_v2"
+    import unicodedata
+    nfc = "tiếng Việt"
+    nfd = unicodedata.normalize("NFD", nfc)
+    unicode_fixture = Path(tmp) / "unicode.json"
+    unicode_fixture.write_text(json.dumps([
+        {"question": "q", "context": nfd, "answer": nfc},
+        {"question": "q", "context": nfc, "answer": nfd},
+        {"question": "q", "context": "tieng Viet", "answer": nfc},
+    ], ensure_ascii=False), encoding="utf-8")
+    result = json.loads(run(binary, "eval", "--dataset", str(unicode_fixture)).stdout)
+    assert [row["score"] for row in result["rows"]] == [1, 1, 0]
     scan = json.loads(run(binary, "scan").stdout)
     assert scan["mode"] == "offline_fixtures"
     assert [c["outcome"] for c in scan["cases"]] == [
