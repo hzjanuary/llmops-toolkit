@@ -2,7 +2,10 @@
 
 ## Unreleased
 
-No changes yet.
+- Normalize offline lexical input to NFC before tokenization so canonically
+  equivalent Vietnamese text matches without stripping accents. The method is
+  now lexical_subset_heuristic_nfc_v2; raw dataset hashes and live judging
+  are unchanged.
 
 ## 0.1.1 — LLMOps Toolkit Source Preview
 

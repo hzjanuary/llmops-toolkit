@@ -4,6 +4,7 @@ use std::path::PathBuf;
 use clap::Args;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
+use unicode_normalization::UnicodeNormalization;
 
 use crate::config::{DATASET_BYTES, DATASET_ROWS, FIELD_BYTES};
 use crate::pricing::Catalog;
@@ -82,7 +83,10 @@ fn parse_dataset(bytes: &[u8]) -> Result<Vec<EvalRecord>, &'static str> {
     Ok(rows)
 }
 fn words(s: &str) -> BTreeSet<String> {
-    s.split(|c: char| !c.is_alphanumeric())
+    // Normalize before splitting so decomposed accents do not break words.
+    let normalized: String = s.nfc().collect();
+    normalized
+        .split(|c: char| !c.is_alphanumeric())
         .filter(|s| !s.is_empty())
         .map(str::to_lowercase)
         .collect()
@@ -107,7 +111,7 @@ fn report(bytes: &[u8], method: &'static str, rows: Vec<RowResult>) -> EvalRepor
 fn offline(bytes: &[u8], records: &[EvalRecord]) -> EvalReport {
     report(
         bytes,
-        "lexical_subset_heuristic_v1",
+        "lexical_subset_heuristic_nfc_v2",
         records
             .iter()
             .enumerate()
@@ -278,6 +282,32 @@ mod tests {
         assert!(a.method.contains("heuristic"));
         assert!(a.estimated_usd.is_none());
         assert!(!serde_json::to_string(&a).unwrap().contains("Paris"));
+    }
+    #[test]
+    fn offline_canonical_equivalence_preserves_accent_distinctions() {
+        let nfc = "tiếng Việt";
+        let nfd = "tie\u{0302}\u{0301}ng Vie\u{0323}\u{0302}t";
+        let bytes = serde_json::to_vec(&serde_json::json!([
+            {"question":"q","context":nfd,"answer":nfc},
+            {"question":"q","context":nfc,"answer":nfd},
+            {"question":"q","context":"TIẾNG VIỆT","answer":nfd},
+            {"question":"q","context":"tieng Viet","answer":nfc},
+            {"question":"q","context":"tiếng Việt","answer":"tiếng Viêt"},
+            {"question":"q","context":"Paris","answer":"!!!"}
+        ]))
+        .unwrap();
+        let records = parse_dataset(&bytes).unwrap();
+        let result = offline(&bytes, &records);
+        assert_eq!(
+            result.rows.iter().map(|r| r.score).collect::<Vec<_>>(),
+            vec![Some(1), Some(1), Some(1), Some(0), Some(0), None]
+        );
+        assert_eq!(result.mean_score, Some(0.6));
+        assert_eq!(result.method, "lexical_subset_heuristic_nfc_v2");
+        assert_eq!(
+            result.dataset_sha256,
+            format!("{:x}", Sha256::digest(&bytes))
+        );
     }
     #[test]
     fn malformed_oversized_empty_and_unknown_fields_are_rejected() {

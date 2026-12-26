@@ -1411,6 +1411,14 @@
           "version": "1.0.24"
         },
         {
+          "checksum": "75cd3fb03d5288b3ba9a1ee103ac7e9cbb59f0b03d64f8ddfcc04dd42758a85d",
+          "declared_license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+          "name": "unicode-normalization",
+          "repository": "https://github.com/unicode-rs/unicode-normalization",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.1.26"
+        },
+        {
           "checksum": "9629274872b2bfaf8d66f5f15725007f635594914870f65218920345aa11aa8c",
           "declared_license": "MIT OR Apache-2.0",
           "name": "unicode-segmentation",
@@ -1987,7 +1995,7 @@
           "version": "1.0.21"
         }
       ],
-      "lock_sha256": "57dc996d404ae95f77a121fc5d63ba8c4d3c7826ebbb1c935f0d4f3f6f3adcd6",
+      "lock_sha256": "66a37c9f190e3991fd6ec1aff5a8d35f80c12614d2156e77bbed8b199e93554d",
       "manifest": "Cargo.toml"
     }
   ],
